@@ -53,7 +53,7 @@ data "external" "ssh_key" {
 }
 
 module "scenario" {
-  source          = "../app/cloudgoat/scenarios/aws/rce_web_app/terraform"
+  source          = "./scenario"
   profile         = var.profile
   region          = var.region
   cgid            = "rce_web_app_cgid${random_string.cgid.result}"
