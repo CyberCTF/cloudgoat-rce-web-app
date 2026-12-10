@@ -5,9 +5,7 @@ name: Validate lab
 # Terraform output well formed. A lab with a container edition also comes up and passes its
 # checks; a VM-only lab (e.g. a multi-VM AD range) has no Docker edition and can't run in CI, so
 # it's covered by the isoloom/vagrant/terraform jobs alone.
-# It also runs every week (upstream images and package mirrors change under a lab) and on demand.
-# Free on public repositories (standard runners). A new lab spreads its weekly time: change the
-# cron's minute, hour and day so hundreds of labs don't start together.
+# It also runs on demand; never on a schedule.
 # The template itself has no isoloom.yml yet (only isoloom.yml.example): every job skips. The
 # `files` job looks for them (hashFiles isn't allowed in a job-level `if`).
 on:
@@ -15,8 +13,6 @@ on:
   push:
     branches: [main]
     paths-ignore: ["**.md", ".ctf/**", ".github/workflows/publish.yml"]
-  schedule:
-    - cron: "35 15 * * 6"
   workflow_dispatch:
 
 concurrency:
